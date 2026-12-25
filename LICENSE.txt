@@ -1,0 +1,22 @@
+NoClipOS Free Use Licence, version 1.0
+Copyright (C) 2026 Ross Gilson / RGlabs. All rights reserved except as granted here.
+
+"NoClipOS" means the programs, themes, settings, install images and documents that Ross Gilson / RGlabs publishes under that name with this licence.
+
+1. You may download, install and use NoClipOS free of charge, at home or in a business, on as many computers as you like.
+2. You may pass on unchanged copies of a published release, free of charge, together with this licence.
+3. You may not, without written permission: sell NoClipOS or charge for access to it as a product; publish changed versions of it; or
+   remove its copyright notices. Selling a computer with NoClipOS on it, and being paid for setting it up or looking after it, is allowed.
+   Your own settings, themes, wallpapers and add-ons for it are yours: share them as you like.
+4. The source code of NoClipOS is not part of what you get, except where a file or a package says otherwise. This licence gives no right to it.
+5. What you make and run with NoClipOS (your files, games, programs, videos) is yours.
+6. NoClipOS contains and installs programs of others, such as the Linux kernel, Arch Linux, KDE Plasma and Steam. They stay under their own
+   licences: see THIRD-PARTY.md. Nothing here takes away a right those licences give you. That includes the right to change a library that is
+   under such a licence and to look into how NoClipOS works with it, where that licence says so. NoClipOS's notification pop-ups are made
+   from KDE's and are free software under the same licence as theirs (GPL-2.0 or GPL-3.0); the package says so, and their source is public.
+7. Thorium's programs (package noclip-thorium) have a licence of their own, which comes with them.
+8. This licence ends for you if you break it. It comes back when you stop doing so within 30 days of learning of it.
+9. NOCLIPOS IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. As far as the law allows, Ross Gilson / RGlabs is not liable for damage that
+   comes from its use, lost data included. Installing NoClipOS on a disk can ERASE that disk. Keep backups.
+
+Packages of NoClipOS up to version 0.2.1 name the MIT licence. Copies of them keep it.

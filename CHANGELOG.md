@@ -1,5 +1,69 @@
 # Changelog
 
+## [0.2.2] - 2026-12-25
+
+- **Security: GhostHost nodes. NoClipOS could give away the key to your nodes.** In 0.2.0 and 0.2.1 any machine on your network that said it was a
+  GhostHost node was sent your claim key, readable for everybody on that network. Now NoClipOS talks to your nodes over an encrypted connection that
+  opens only to a machine that already holds your key. **This needs GhostHost 0.1.14 or newer on the node;** an older one is shown as "Update
+  needed" and is told nothing. If NoClipOS 0.2.0 or 0.2.1 ran with your key, change the key on your nodes (`ghost-ctl newkey <address of every node>`, ghost-ctl 0.1.14 or newer), then run
+  `noclip-ghost import-token`. You are only affected if you have a GhostHost node and its key is in your wallet.
+- **Security: the GhostHost app in our package store was the old one,** which sends the key to your nodes unencrypted. It is GhostHost 0.1.21 now, with the widget. If you installed
+  `ghosthost-fleet`, this update replaces it.
+- **Setup shows the kernel that really starts next.** It asked as an ordinary user, who may not look into the boot folder, and always got the normal kernel for an answer.
+- **The installer can make room next to Windows.** Pick "Install alongside" and drag the divider. It first checks Windows' drive, and leaves it
+  alone, saying why and what to do, when Windows is only asleep (Fast Startup), locked with BitLocker, due for a disk check, damaged or too full.
+- **The Runic Kernel is now called the Thorium Kernel** (`linux-thorium`). If you installed Runic, the update swaps it and keeps your choice of kernel.
+- **Thorium Kernel (prototype): the way back works.** "Back to the normal kernel" left Thorium as the default, and just installing it made it the
+  default too. Now only choosing Thorium does that, and the update repairs a menu that is in that state.
+- **Thorium Kernel (prototype): it brings its own scheduler and thread director now.** Still off unless you turn it on (Setup, Duka tab, or `sudo noclip-kernel use thorium`).
+  - In the power mode **Performance** the program whose window you are in gets the fast cores as soon as it works hard, and everything else moves to the slow ones. No
+    list of games: it goes by what you are doing. In the other power modes, and on the normal kernel, all is as before.
+  - **Teams of cores:** a program made for it can use several cores like one big one, and Thorium keeps them together and ready. `thorium-run --on ex:1 -- program` gives any
+    program a pair of fast cores that no other such program gets. `thorium-director status` shows who has what.
+  - What we measured, on one laptop (Intel i9-14900HX): Counter-Strike 2 with every core busy with other work ran at 281 frames a second instead of 181, the average of
+    three rounds on one day (264 to 290 with Thorium, 127 to 230 with the usual scheduler); the other work got 84 % done of what it did before. With nothing else running
+    Thorium cost 2 to 3 % of the frames. A team of eight cores did 2.8 times as many short jobs beside a busy machine.
+  - Not known yet: AMD processors, other laptops, how long a battery lasts with it (on battery the cores keep their deep sleep). If its scheduler ever fails, the usual one
+    takes over by itself.
+  - Thorium's programs are free to use on NoClipOS and have a licence of their own; the part inside the kernel is GPL, with its source in the package.
+- **The installer waits when the network drops**, also at its very first download, and says in plain words why it stopped.
+- **Duka makes room by looking, not by rule.** She sees how much memory a game, or any other program, needs on the graphics card, and learns what each
+  game takes. If there is room she stays where she is; if not, she moves to a small model on the processor's efficiency cores; if there is no room
+  there either, she does the simple things and says so. Setup downloads that small model (1.2 GB) along on PCs with a graphics card and 12 GB of memory or more.
+- **Duka answers sooner.** Her model starts loading when you open her bar, and what she has to know about your PC is read once and kept, not read
+  again at every start. New: **Stay ready** in Setup's Duka tab keeps her loaded (off unless you turn it on; she rests on battery).
+- **Duka hears whole sentences.** Two faults cut them up on every computer. The sound comes in pieces of an eighth of a second, and she took the pause between two pieces
+  for silence and wrote silence into your sentence, so "Open Spotify" could arrive as "Oh". And the filter that cleans up your voice got slower the longer the computer
+  ran, until parts of a sentence were lost beside a busy processor. The microphone test in Setup did not show it.
+- **Duka closes when she is done,** after volume, colours, Wi-Fi and the like too, not only after opening something. She stays for a question or an answer you have to read.
+- **Duka hears the first word, and waits for you.** She said "Listening" about half a second before her microphone was awake, so "Open Spotify" arrived as "Spotify".
+  Now the bar says "One moment…" until she really hears. And she no longer stops listening because of a key click or a creaking chair while you take a breath: in our
+  test with 360 spoken requests she used to get 183 whole, now 356. If she hears a noise and no words, she goes on listening.
+- **Duka hears you in a virtual machine.** There more than half of every sentence was missing, so whoever tried NoClipOS in one had a Duka who understood nothing.
+- **Closing Duka and opening her again right away works.** The second time she heard nothing while she was still busy with your last sentence, and a late answer could close the bar
+  you had just opened. When you close her, her microphone goes off at once.
+- **Duka speaks with a woman's voice by default** (Cori). A voice you picked yourself stays; the old one, Northern English Male, is still in Setup's Duka
+  tab and is the lighter choice for a slow PC.
+- **Duka's brain is one Rust worker now** (`duka-braind`). Her language model, hearing and voice run in it. Switching between the local model, DLNE and Off applies at once, a server address of your own is never overwritten, and when her
+  model crashes or stalls she says so and recovers on the next request. On a computer without a graphics card she can answer now: the first
+  question is finished in the background instead of being thrown away after 8 seconds each time.
+- **Duka understands free sentences again with the Qwen 3.5 models.** They thought out loud until their time was up and never got to the answer.
+- **The installer sees NVIDIA cards.** It said there was no graphics card and suggested Duka's weakest model, because the driver is not on the stick.
+- **Setup recommends the best of the small models we tested at Duka's job,** Qwen3.5 4B (43 of 50 requests right in our test), not the biggest one that fits; without a
+  graphics card Qwen3.5 2B instead of the weakest one.
+- **Duka can use DLNE.** She was built without support for secure connections, so choosing DLNE never worked in 0.2.0 and 0.2.1.
+- **Duka tells you about a new NoClipOS within about an hour**, on battery too; it took up to 6 hours.
+- **ASUS laptops with an Intel processor: the power limit you pick in ASUS' tool now really applies.** The firmware could keep the
+  processor far below it. On battery and on USB-C chargers the firmware decides, as before. `noclip-cpu-limit status` shows both values.
+- **What you pick in the wallpaper or orb settings stays** when you change colours or themes, unless the theme really differs there.
+- **Handoff:** you can name your device (`noclip-session name`), and Handoff only listens on the network while you have a paired device or are
+  pairing.
+- **Your Wi-Fi password is no longer visible to other programs** while the installer connects.
+- **A wrong orb shader or speed is refused with a reason** instead of breaking the theme.
+- **Boot menu:** a typo in `limine-globals.keep` is reported, and every boot setting NoClipOS changes has a documented way back.
+- **Desktop defaults update with the system** and never overwrite files you edited.
+- **Setup shows your real Duka shortcut**, and several confusing labels are fixed.
+
 ## [0.2.1] - Shut the Door (2026-12-22, ISO and repo)
 
 - **Security: 0.2.0 installs left `/etc` open.** On a computer installed from the 0.2.0 ISO, any program could change files in
