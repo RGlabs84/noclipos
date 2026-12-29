@@ -1,6 +1,6 @@
 ---
 name: noclipos
-description: Work on a NoClipOS computer. Use when asked to install or remove apps, update the system, undo an update, change the kernel or the power mode, look into slow games, sound or Duka's microphone, or change how the desktop looks on NoClipOS.
+description: Work on a NoClipOS computer. Use when asked to install or remove apps, update the system, undo an update, change the kernel or the power mode, look into slow games, sound or Duka's microphone, start the person's own Windows in a virtual machine, or change how the desktop looks on NoClipOS.
 ---
 
 # Working on NoClipOS
@@ -43,6 +43,17 @@ NoClipOS is Arch Linux with KDE Plasma on Wayland, PipeWire, Steam, and its own 
   once it works hard. Every other mode uses scx_lavd. Do not start `scx_loader` by hand while Thorium's runs; it will not start, on purpose.
 - Work that is not urgent: start it with `nice -n 10`.
 - `thorium-run --on ex:1 -- <program>` gives a program two fast cores of its own. `thorium-director status` shows who has what.
+
+## Start Windows (since 0.3.0)
+
+The person's own Windows in a virtual machine, made from their ISO. The icon *Start Windows* is the way for a person. This is not the Windows that may be installed next to NoClipOS (rule 1).
+
+- `noclip-windows check` says what this PC can do, as JSON, and changes nothing: `mode` is `card` or `window`, and `card.reason` and `card.fix` say why and what helps.
+- `noclip-windows status`, `noclip-windows start`, `noclip-windows stop`. **Ask before `start`:** with the graphics card, programs such as a browser or Steam close (`card.closes` names them) and the
+  screens go dark for a few seconds.
+- `noclip-windows remove --yes` deletes that Windows with all its files: rule 2.
+- Never move the graphics card by hand (`driver_override`, `rmmod nvidia`). If it is stuck, `noclip-windows check` says so; a restart of the PC cures it.
+- Its settings are in `~/.config/noclip/windows.toml`, its disk is in `~/.local/share/noclip-windows`.
 
 ## Duka
 

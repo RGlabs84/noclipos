@@ -1,5 +1,32 @@
 # Changelog
 
+## [0.3.0] - 2026-12-29
+
+- **Start Windows.** A new icon. The first time you choose your own Windows ISO, and NoClipOS makes a Windows from it by itself. From then on the icon starts it.
+  - On a PC with an NVIDIA card beside another graphics chip, Windows gets the card while it runs, and NoClipOS gets it back when you shut Windows down. When the card goes over, programs that
+    cannot stay open are named first. On every other PC Windows runs in a window, and the icon tells you why.
+  - For the card you need one screen plugged into it and one on the other chip (a laptop's own usually is), and on a laptop a second keyboard: its own stays with NoClipOS.
+  - You need your own Windows licence: we ship no Windows and no key. Some online games with strict anti-cheat do not run in any virtual machine.
+  - On an Intel PC with an NVIDIA card beside another graphics chip, new installs start Linux with `intel_iommu=on iommu=pt`: without it the card cannot be handed over. Updated systems are asked first. The way
+    back: `sudo noclip-kernel share-card off`, then restart.
+  - Programs inside Windows reach the internet, but nothing that listens only on your own computer.
+  - Between Linux and Windows the card is without power for a second, both ways, where the PC can switch its slot off (most laptops with a second graphics chip). A card that hangs is brought back that way
+    without a restart, and if Windows' driver does not start the card, the window says so and what to do.
+  - A Windows you already have beside NoClipOS is never touched. Setup tells you before the install whether your PC can lend its card.
+  - Duka can do it too: "start Windows", "shut down Windows". A sentence with Windows in it never switches off, restarts or locks this computer.
+- **Super cores by use (Thorium Kernel, power mode Performance).** Whatever really works your graphics card gets the fast cores by itself, usually within 10 seconds, also when its window is not in
+  front: a render, a local AI model, a game on the second screen. It gives them back about 10 seconds after it stops. The window you are in comes first, and Windows with a graphics card of its own counts
+  as the window you are in. A laptop's sleeping graphics card is left asleep. Not tried yet on AMD's and Intel's own graphics cards.
+- **The login screen runs without an X server.** The old one stayed behind your desktop, and could take the whole session down when a graphics card was announced again (a dock, or the card coming
+  back from Windows). It counts from the next restart. To go back: a file `/etc/sddm.conf.d/90-x11.conf` with the two lines `[General]` and `DisplayServer=x11`.
+- **With several screens, the login screen on your main screen has the keyboard at once.**
+- **The keyboard light should come back when a sleep is stopped on its way** (not seen on a real keyboard yet). If the light went dark together with a sleep, or because KDE's power service died while it was dimming, nothing lit it again.
+  A light you switched off yourself stays off.
+- **Duka no longer opens by herself when you log out and in again.** Without a restart in between, her bar opened at the log-in and listened to the microphone for 8 seconds. Now it opens on the desktop
+  only when you call her. The sound itself stayed on your own computer, but a sentence spoken in that moment was taken as a request.
+- **Duka understands "please" and "thanks" at the end of a command.** The full stop that ends every heard sentence got in the way, so "volume up, please" went to her model instead of being done at once.
+- **The installer's line about the disk** no longer covers the first line of the next step on a busy computer.
+
 ## [0.2.2] - 2026-12-25
 
 - **Security: GhostHost nodes. NoClipOS could give away the key to your nodes.** In 0.2.0 and 0.2.1 any machine on your network that said it was a
