@@ -1,4 +1,4 @@
-# Programs of others in NoClipOS 0.3.0
+# Programs of others in NoClipOS 0.3.1
 
 NoClipOS is Arch Linux with programs of our own on top. Nearly everything on your disk was made by other people. It stays under its own licence, and NoClipOS's licence does
 not reach it. **Thank you, all of you.**
@@ -22,7 +22,7 @@ Steam and so on. On an installed system `pacman -Qi <package>` names the licence
 | `whisper-cpp-noclip` | MIT | whisper.cpp with a small model, built for Duka's hearing |
 | `ghosthost-fleet` | GhostHost Free Use Licence | GhostHost's own public release, unchanged |
 
-**Their source:** `noclipos-sources-0.3.0.tar.zst`, beside the downloads, holds our changes and build recipes for the first four, and says where the unchanged rest is.
+**Their source:** `noclipos-sources-0.3.1.tar.zst`, beside the downloads, holds our changes and build recipes for the first four, and says where the unchanged rest is.
 
 ## In our package store, unchanged, from their makers or the AUR
 

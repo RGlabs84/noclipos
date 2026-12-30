@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.1] - 2026-12-29
+
+- **Thorium Kernel: programs that are tied to some fast cores (`taskset`) no longer wait beside free ones** while a game or a render has the fast cores. Found with a game server of our own. On a
+  full laptop a step got 8 % quicker, and it was woken late less than half as often; with more room it gains more. By our calculations the game or the render loses less than half a percent.
+- **Start Windows after an update, before the restart: the graphics card stays with Linux now.** An update can replace the Linux that is running; until the restart it cannot load any driver. In 0.3.0 the
+  card left its driver then and found no other one: it was gone, and so was every screen on it, until the restart. Now the window asks you to restart first.
+- Known, and not new: while Windows has the card, an update of Linux means the card comes back only with the next restart. The window says so.
+
 ## [0.3.0] - 2026-12-29
 
 - **Start Windows.** A new icon. The first time you choose your own Windows ISO, and NoClipOS makes a Windows from it by itself. From then on the icon starts it.
